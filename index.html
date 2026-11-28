@@ -864,7 +864,7 @@ html:has(#replica.open),html:has(#replica.open) body{background:#fff!important}
 #replica .dpx .x_prm{color:#e5484d;font-size:15px;font-weight:600;padding:8px}
 #replica .dpx .x_pgh{font-size:15px;color:#8a8a90;padding:18px 0 4px;border-bottom:1px solid #e8e8ea;margin-bottom:8px;scroll-margin-top:70px}
 #replica .dpx .me .x_pn{color:#999;font-weight:500}
-#replica .dpx .x_pm.nb{border:0}
+#replica .dpx .x_pm.nb{border:0;padding:19px 0}
 #replica .dpx .x_pq{font-size:13px;color:#2f7cf6;padding:4px 0 8px;cursor:pointer}
 #replica .dpx .x_pe{text-align:center;color:#aaa;padding:60px 0;font-size:15px}
 #replica .dpx .x_pidx{position:absolute;right:2px;top:50%;transform:translateY(-46%);display:flex;flex-direction:column;z-index:3}
@@ -1012,9 +1012,9 @@ function phHTML(){phLoad();const T=PS.tab,miss=PD.recents.filter(r=>r.miss&&!PD.
   head=`<div class="x_dh"><div style="display:flex;gap:10px">${BKB}<div class="x_cb" onclick="phEdit()">${PS.edit?'完成':'编辑'}</div></div><h2>通话</h2><div class="x_cb" onclick="phFilt()" style="${PS.miss?'background:#111;color:#fff':''}">≡</div></div>`;
   body=`<div class="x_dl">${q}${rs.map(x=>{const r=x[0],i=x[1];return `<div class="x_prw" onclick="phRow(${i})">${phAv(r.n)}<div class="x_pm"><div class="x_pt"><div class="x_pn ${r.miss?'ms':''}">${esc(r.n||phFmt(r.p))}</div><div class="x_ps">${r.dir==='out'?'↗':'↙'} ${esc(r.lab||'未知')}${r.cnt>1?' ('+r.cnt+')':''}</div></div>${PS.edit?`<span class="x_prm" onclick="event.stopPropagation();phRm(${i})">删除</span>`:`<span class="x_pd">${esc(r.day)}</span><i class="x_pc" onclick="event.stopPropagation();phRow(${i})">${PHN}</i>`}</div></div>`}).join('')||'<div class="x_pe">没有通话记录</div>'}</div>`;
  }else if(T==='contacts'){
-  const cs=phAll().map((c,i)=>[c,i,phLet(c.n)]).filter(x=>hit(x[0].n,x[0].p)).sort((a,b)=>(a[2]==='#')-(b[2]==='#')||a[2].localeCompare(b[2])||a[0].n.localeCompare(b[0].n,'zh'));let last='';
-  head=`<div class="x_dh"><div class="x_cb" style="padding:0 15px" onclick="replicaBack()"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg></div><h2>联系人</h2><div class="x_cb" style="font-size:26px;font-weight:400" onclick="phAdd()">+</div></div>`;
-  body=`<div class="x_dl" style="padding-right:34px">${q}<div class="x_prw me" onclick="pfOpen('user')"><div class="x_pav" style="${avStyle(ME.ava)};background-size:cover;background-position:center"></div><div class="x_pm nb"><div class="x_pn">${esc(ME.name)} · 我的名片</div></div></div><div class="x_prw" onclick="replicaPush('people')"><div class="x_pav" style="font-size:22px">☺</div><div class="x_pm nb"><div class="x_pn">角色与面具</div></div></div>${cs.map(x=>{let h='';if(x[2]!==last){last=x[2];h=`<div class="x_pgh" data-L="${x[2]}">${x[2]}</div>`}return h+`<div class="x_prw" onclick="phCallC(${x[1]})">${x[0].ch?pfMini(x[0].ch):phAv(x[0].n)}<div class="x_pm nb"><div class="x_pn">${esc(x[0].n)}</div></div></div>`}).join('')}</div><div class="x_pidx">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').map(c=>`<b onclick="phJump('${c}')">${c}</b>`).join('')}</div>`;
+  const cs=phAll().map((c,i)=>[c,i,phLet(c.n)]).filter(x=>!(PD.hidden||[]).includes(x[0].p)&&hit(x[0].n,x[0].p)).sort((a,b)=>(a[2]==='#')-(b[2]==='#')||a[2].localeCompare(b[2])||a[0].n.localeCompare(b[0].n,'zh'));let last='';
+  head=`<div class="x_dh"><div style="display:flex;gap:10px">${BKB}<div class="x_cb" onclick="phEdit()">${PS.edit?'完成':'编辑'}</div></div><h2>联系人</h2><div class="x_cb" style="font-size:26px;font-weight:400" onclick="phAdd()">+</div></div>`;
+  body=`<div class="x_dl" style="padding-right:34px">${q}<div class="x_prw me" onclick="pfOpen('user')"><div class="x_pav" style="${avStyle(ME.ava)};background-size:cover;background-position:center"></div><div class="x_pm nb"><div class="x_pn">${esc(ME.name)} · 我的名片</div></div></div><div class="x_prw" onclick="replicaPush('people')"><div class="x_pav" style="font-size:22px">☺</div><div class="x_pm nb"><div class="x_pn">角色与面具</div></div></div>${cs.map(x=>{let h='';if(x[2]!==last){last=x[2];h=`<div class="x_pgh" data-L="${x[2]}">${x[2]}</div>`}return h+`<div class="x_prw" onclick="${PS.edit?'':'phCallC('+x[1]+')'}">${x[0].ch?pfMini(x[0].ch):phAv(x[0].n)}<div class="x_pm nb"><div class="x_pn">${esc(x[0].n)}</div>${PS.edit?`<span class="x_prm" onclick="event.stopPropagation();phDelC(${x[1]})">删除</span>`:''}</div></div>`}).join('')}</div><div class="x_pidx">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').map(c=>`<b onclick="phJump('${c}')">${c}</b>`).join('')}</div>`;
  }else{
   head=`<div class="x_dh">${BKB}</div>`;const K=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']];
   body=`<div class="x_dl x_kp"><div class="x_pnum">${esc(phFmt(PS.num))}</div><div class="x_pg2">${K.map(k=>`<div class="x_pk" onclick="phPress('${k[0]}')"><b>${k[0]==='*'?'∗':k[0]}</b>${k[1]?`<small>${k[1]}</small>`:''}</div>`).join('')}<span></span><div class="x_pcall" onclick="phGo()">${PHN}</div>${PS.num?'<div class="x_pdel" onclick="phBack()">⌫</div>':'<span></span>'}</div></div>`;
@@ -1031,6 +1031,7 @@ window.phJump=function(c){const e=root.querySelector('[data-L="'+c+'"]');if(e)e.
 window.phPress=function(c){if(PS.num.length<20){PS.num+=c;render('call')}};
 window.phBack=function(){PS.num=PS.num.slice(0,-1);render('call')};
 window.phGo=function(){if(!PS.num){replicaToast('请输入号码');return}const c=PD.contacts.find(c=>c.p===PS.num);phDial(PS.num,c&&c.n)};
+window.phDelC=function(i){const c=phAll()[i];if(!c)return;if(!confirm('从通讯录删除「'+c.n+'」？'+(c.ch?'\n（仅从通讯录隐藏，角色人设和聊天会保留）':'')))return;if(c.ch){PD.hidden=(PD.hidden||[]).concat(c.p)}else{const k=PD.contacts.findIndex(x=>x.p===c.p&&x.n===c.n);if(k>=0)PD.contacts.splice(k,1)}phSave();render('call');replicaToast('已删除')};
 window.phCallC=function(i){const c=phAll()[i];if(c)phDial(c.p,c.n)};
 window.phRow=function(i){const r=PD.recents[i];if(r)phDial(r.p,r.n)};
 let TK=null;
@@ -2261,6 +2262,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('wxc_s')||'{}'))}catch(e){}
 function sv(){try{localStorage.setItem('wxc_s',JSON.stringify(S))}catch(e){}}
 var chats=[{id:'g1',n:'毛孩子群',p:'今天去公园吗',t:'12:08',g:1,members:['阿栗','白团子','橙子']}];
 var CT={A:['阿栗','Aki','安安'],B:['白团子','Bella'],C:['橙子'],D:['豆包','Daisy'],L:['栗子小雀','Luna'],M:['喵喵酱','Momo'],Y:['云朵','月']};
+(S.delF||[]).forEach(function(n){Object.keys(CT).forEach(function(k){CT[k]=CT[k].filter(function(x){return x!==n});if(!CT[k].length)delete CT[k]})});var FE=0;
 var TIPS=[['摸摸猫咪','熬夜撸猫'],['晒晒太阳','空腹逗狗'],['拍张合照','乱喂零食'],['梳梳毛','忘记换水'],['去公园','吓唬兔兔'],['陪它发呆','抢它的窝'],['整理玩具','错过饭点']];
 var REP=['喵~','收到！','摸摸头','好耶','我也这么觉得','明天一起去晒太阳吧','先喝口水再说','今天也辛苦啦','嘿嘿'];
 var FL=['全部','好友','群聊','服务号','企业号'];
@@ -2273,7 +2275,7 @@ function $(i){return R.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function av(k,s,e){var u=S.av[k];return '<div class="av '+(s||'')+(u?'':' ht')+'"'+(u?' style="background-image:url('+u+')"':'')+(e?' onclick="event.stopPropagation();wxAv(\''+k+'\')"':'')+'></div>'}
 function pfL(){try{return JSON.parse(localStorage.getItem('aure_persona_v1')||'{}').chars||[]}catch(e){return []}}
-function all(){var pc=pfL().map(function(c){if(c.ava&&c.ava.indexOf('data:')==0)S.av['pf'+c.id]=c.ava;return {id:'pf'+c.id,n:c.name,p:'',t:'',d:(c.gender?'性别：'+c.gender+'。':'')+(c.desc||'')}});return S.extra.concat(pc,chats).sort(function(a,b){return (S.pin[b.id]?1:0)-(S.pin[a.id]?1:0)})}
+function all(){var pc=pfL().map(function(c){if(c.ava&&c.ava.indexOf('data:')==0)S.av['pf'+c.id]=c.ava;return {id:'pf'+c.id,n:c.name,p:'',t:'',d:(c.gender?'性别：'+c.gender+'。':'')+(c.desc||'')}});return S.extra.concat(pc,chats).filter(function(x){return !(S.del||[]).includes(x.id)}).sort(function(a,b){return (S.pin[b.id]?1:0)-(S.pin[a.id]?1:0)})}
 // 查手机模块使用独立引用，避免后续桌面小组件脚本重定义全局 all()/S 导致打不开
 var __aureCPState=S,__aureCPChats=chats;
 function __aureCPGetChars(){var pc=pfL().map(function(c){if(c.ava&&c.ava.indexOf('data:')===0)__aureCPState.av['pf'+c.id]=c.ava;return{id:'pf'+c.id,n:c.name,p:'',t:'',d:(c.gender?'性别：'+c.gender+'。':'')+(c.desc||'')}});return (__aureCPState.extra||[]).concat(pc,__aureCPChats).filter(function(c){return c&&!c.g}).sort(function(a,b){return (__aureCPState.pin[b.id]?1:0)-(__aureCPState.pin[a.id]?1:0)})}
@@ -2449,10 +2451,10 @@ return top('消息',0,'<div style="display:flex;gap:8px;z-index:1"><div class="r
 '<div class="fl">'+FL.map(function(x,i){return '<span class="'+(i==S.f?'on':'')+'" onclick="wxF('+i+')">'+x+'</span>'}).join('')+'</div>'+
 (ls.length?ls.map(function(c){var l=(S.msgs[c.id]||[]).slice(-1)[0],u=S.ub[c.id];return '<div class="cr '+(S.pin[c.id]?'pin':'')+'" data-id="'+c.id+'">'+av(c.id,'',1)+'<div class="m"><div class="n">'+esc(c.n)+'</div><div class="p">'+esc(l?(l.img?'[图片]':l.x):c.p||'')+'</div></div><span class="t">'+(l?l.t:c.t||'')+'</span>'+(u?'<span class="ub">'+u+'</span>':'')+'</div>'}).join(''):'<div class="em0">暂无消息</div>')+
 '<div class="em0" style="padding:16px 0 0;font-size:11px">长按聊天可置顶 · 点头像可更换头像</div>'}
-function p1(){var html=top('朋友',0,'<div class="rb" onclick="wxNew()">'+ic('plus')+'</div>')+srch();
+function p1(){var dl=function(js){return FE?'<span style="color:#ff3b30;font-size:14px;font-weight:600;padding:8px 4px;flex:none" onclick="event.stopPropagation();'+js+'">删除</span>':''};var html=top('朋友',0,'<div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;padding:6px 8px;cursor:pointer" onclick="wxFEdit()">'+(FE?'完成':'编辑')+'</span><div class="rb" onclick="wxNew()">'+ic('plus')+'</div></div>')+srch();
  var chars=pfL().slice().sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''),'zh-CN')});
- if(chars.length){html+='<div class="grp">我的 CHAR</div>'+chars.map(function(x){var id='pf'+x.id;return '<div class="cr" onclick="wxOpen(\''+id+'\')">'+av(id,'',1)+'<div class="m"><div class="n">'+esc(x.name||'未命名角色')+'</div><div class="p">角色 · 点击开始聊天</div></div></div>'}).join('')}
- html+=Object.keys(CT).map(function(k){return '<div class="grp">'+k+'</div>'+CT[k].map(function(x){return '<div class="cr" onclick="wxFind(\''+x+'\')">'+av('n_'+x,'',1)+'<div class="m"><div class="n">'+esc(x)+'</div></div></div>'}).join('')}).join('');
+ if(chars.length){html+='<div class="grp">我的 CHAR</div>'+chars.map(function(x){var id='pf'+x.id;return '<div class="cr" onclick="wxOpen(\''+id+'\')">'+av(id,'',1)+'<div class="m"><div class="n">'+esc(x.name||'未命名角色')+'</div><div class="p">角色 · 点击开始聊天</div></div>'+dl("wxPDel(\''+id+'\')")+'</div>'}).join('')}
+ html+=Object.keys(CT).map(function(k){return '<div class="grp">'+k+'</div>'+CT[k].map(function(x){return '<div class="cr" onclick="wxFind(\''+x+'\')">'+av('n_'+x,'',1)+'<div class="m"><div class="n">'+esc(x)+'</div></div>'+dl("wxDelF(\''+x+'\')")+'</div>'}).join('')}).join('');
  return html}
 function p2(){return top('发现')+rw('circ','朋友圈',"wxMoments()")+rw('circ','宠物朋友圈',"wxGo('community')")+rw('tbox','线下剧情',"wxStory()")+rw('nav','附近的人')+'<div class="gap"></div>'+rw('mini','小程序')+rw('search','搜一搜')+rw('face','表情')}
 function p3(){return top('我')+'<div class="card pf">'+av('me','xl',1)+'<div class="pn" onclick="wxName()">'+esc(S.name)+'</div><p onclick="wxSig()">'+esc(S.sig)+' ✎</p></div>'+rw('user','创建 / 编辑 User',"wxUser()")+rw('stack','记忆库 · 全应用记忆串联',"wxMemory()")+'<div class="gap"></div>'+rw('pay','支付与服务',"wxGo('pay')")+'<div class="gap"></div>'+rw('star','收藏',"wxGo('saved')")+rw('circ','朋友圈',"wxMoments()")+rw('circ','宠物朋友圈',"wxGo('community')")+rw('works','作品',"wxGo('profile')")+rw('face','表情')+rw('mini','小程序')+rw('gear','设置',"wxGo('settings')")+rw('gear','API 配置',"wxGo('api')")+rw('user','登录宠物世界',"wxGo('login')")}
@@ -2479,7 +2481,7 @@ var mgcss=document.createElement('style');mgcss.textContent='.mbar{gap:10px}.mba
 R.appendChild(mgcss);
 function mgRows(){var pg=app.querySelector('.pg.on');return pg?[].slice.call(pg.querySelectorAll('.cr[data-id]')):[]}
 function mgOff(){MG.on=0;MG.sel={};app.classList.remove('mgx');[].slice.call(app.querySelectorAll('.mgx-bar,.mgx-iso,.mgx-ck')).forEach(function(e){e.remove()});[].slice.call(app.querySelectorAll('.mgx-on')).forEach(function(e){e.classList.remove('mgx-on')})}
-function mgCount(){var b=app.querySelector('.mgx-bar');if(!b)return;var rows=mgRows(),n=0;rows.forEach(function(el){if(MG.sel[el.dataset.id])n++});b.querySelector('span').textContent='已选 '+n+' / '+rows.length;b.querySelector('[data-a="all"]').textContent=(n&&n==rows.length)?'取消全选':'全选';b.querySelector('[data-a="clr"]').classList.toggle('off',!n)}
+function mgCount(){var b=app.querySelector('.mgx-bar');if(!b)return;var rows=mgRows(),n=0;rows.forEach(function(el){if(MG.sel[el.dataset.id])n++});b.querySelector('span').textContent='已选 '+n+' / '+rows.length;b.querySelector('[data-a="all"]').textContent=(n&&n==rows.length)?'取消全选':'全选';b.querySelector('[data-a="clr"]').classList.toggle('off',!n);b.querySelector('[data-a="del"]').classList.toggle('off',!n)}
 function mgTog(id){MG.sel[id]=!MG.sel[id];mgRows().forEach(function(el){if(el.dataset.id==id)el.classList.toggle('mgx-on',!!MG.sel[id])});mgCount()}
 function mgIso(){try{return localStorage.getItem('aure_chat_share')!=='1'}catch(e){return true}}
 function mgIsoTxt(){return mgIso()?'🔒 聊天隔离：开（点击切换）':'🔓 聊天隔离：关（点击切换）'}
@@ -2489,7 +2491,7 @@ function mgApply(){if(!MG.on)return;if(cur!==0){mgOff();return}
  Object.keys(MG.sel).forEach(function(k){if(!vis[k])delete MG.sel[k]});
  app.classList.add('mgx');
  if(!app.querySelector('.mgx-bar')){
-  var b=document.createElement('div');b.className='mgx-bar';b.innerHTML='<b data-a="all">全选</b><span></span><b class="d" data-a="clr">清除记录</b><b data-a="no">完成</b>';
+  var b=document.createElement('div');b.className='mgx-bar';b.innerHTML='<b data-a="all">全选</b><span></span><b class="d" data-a="clr">清记录</b><b class="d" data-a="del">删除</b><b data-a="no">完成</b>';
   b.onclick=function(e){var a=e.target.dataset.a;if(a)mgAct(a)};app.appendChild(b);
   var iso=document.createElement('div');iso.className='mgx-iso';iso.textContent=mgIsoTxt();
   iso.onclick=function(){try{localStorage.setItem('aure_chat_share',mgIso()?'1':'0')}catch(e){}iso.textContent=mgIsoTxt();toast(mgIso()?'已开启聊天隔离：角色只会读到当前这个聊天':'已关闭隔离：角色会参考跨应用共享记忆（可能串台）')};app.appendChild(iso)}
@@ -2500,6 +2502,7 @@ function mgAct(a){
  if(a=='all'){var n=0;rows.forEach(function(el){if(MG.sel[el.dataset.id])n++});var on=n&&n==rows.length;MG.sel={};if(!on)rows.forEach(function(el){MG.sel[el.dataset.id]=true});rows.forEach(function(el){el.classList.toggle('mgx-on',!!MG.sel[el.dataset.id])});mgCount();return}
  var ids=Object.keys(MG.sel).filter(function(k){return MG.sel[k]});
  if(!ids.length){toast('请先选择聊天');return}
+ if(a=='del'){var nm=ids.map(function(id){var c=all().filter(function(x){return x.id==id})[0];return c?c.n:id}).join('、');if(!confirm('删除所选 '+ids.length+' 个好友/群聊（'+nm+'）？\n聊天记录会一并清除，角色人设也会被删除，无法恢复。'))return;ids.forEach(function(id){if(id.indexOf('pf')===0){try{var d=JSON.parse(localStorage.getItem('aure_persona_v1')||'{}');d.chars=(d.chars||[]).filter(function(x){return 'pf'+x.id!==id});localStorage.setItem('aure_persona_v1',JSON.stringify(d))}catch(e){}try{if(typeof PF!=='undefined')PF.chars=PF.chars.filter(function(x){return 'pf'+x.id!==id})}catch(e){}}else{S.extra=S.extra.filter(function(x){return x.id!=id});if(chats.some(function(x){return x.id==id}))S.del=(S.del||[]).concat(id)}delete S.msgs[id];delete S.pin[id];delete S.ub[id];if(S.hv)delete S.hv[id];if(S.hvn)delete S.hvn[id]});sv();var pg0=app.querySelector('.pg.on'),y0=pg0?pg0.scrollTop:0;mgOff();draw();var p0=app.querySelector('.pg.on');if(p0)p0.scrollTop=y0;toast('已删除 '+ids.length+' 个');return}
  var cn=ids.reduce(function(s,id){return s+(S.msgs[id]||[]).length},0);
  if(!confirm('清除所选 '+ids.length+' 个聊天的全部聊天记录（共 '+cn+' 条）？\n聊天对象会保留，记录清除后无法恢复。'))return;
  ids.forEach(function(id){S.msgs[id]=[];delete S.ub[id];if(S.hv)delete S.hv[id];if(S.hvn)delete S.hvn[id]});
@@ -2516,6 +2519,8 @@ window.wxToast=function(){toast('这里还在装修中 🔨')};
 window.wxTo=function(i){mgOff();cur=i;draw()};
 window.wxF=function(i){S.f=i;sv();draw()};
 window.wxUser=function(){if(window.pfFromChat)pfFromChat('user')};
+window.wxFEdit=function(){FE=!FE;draw()};
+window.wxDelF=function(n){if(!confirm('删除好友「'+n+'」？'))return;S.delF=(S.delF||[]).concat(n);Object.keys(CT).forEach(function(k){CT[k]=CT[k].filter(function(x){return x!==n});if(!CT[k].length)delete CT[k]});delete S.av['n_'+n];sv();draw();toast('已删除好友')};
 window.wxChar=function(){if(window.pfNewFromChat)pfNewFromChat()};
 window.wxRefresh=function(){draw();var th=$('th');if(cT&&th&&th.classList.contains('on')){if(all().some(function(x){return x.id==cT}))wxOpen(cT);else{cT=null;th.className='th'}}};
 window.wxPEdit=function(id){
@@ -2528,11 +2533,11 @@ window.wxPEdit=function(id){
  o.querySelector('#pok').onclick=function(){var n=$('pnm').value.trim();if(n)c.n=n;c.d=$('pta').value.trim();c.g=pg;sv();o.remove();wxOpen(id);draw();toast('人设已保存')}};
 window.wxPDel=function(id){
  var pf=id.indexOf('pf')===0,c=all().filter(function(x){return x.id==id})[0];
- if(!c||(!pf&&!S.extra.some(function(x){return x.id==id}))){toast('这个聊天不能删除');return}
+ if(!c){toast('这个聊天不能删除');return}
  if(!confirm('删除「'+c.n+'」及其人设？聊天记录也会一并清除，无法恢复。'))return;
  if(pf){try{var d=JSON.parse(localStorage.getItem('aure_persona_v1')||'{}');d.chars=(d.chars||[]).filter(function(x){return 'pf'+x.id!==id});localStorage.setItem('aure_persona_v1',JSON.stringify(d))}catch(e){}
   try{if(typeof PF!=='undefined')PF.chars=PF.chars.filter(function(x){return 'pf'+x.id!==id})}catch(e){}}
- else S.extra=S.extra.filter(function(x){return x.id!=id});
+ else{S.extra=S.extra.filter(function(x){return x.id!=id});if(chats.some(function(x){return x.id==id}))S.del=(S.del||[]).concat(id)}
  delete S.msgs[id];delete S.pin[id];delete S.ub[id];sv();
  if(window.wxBack)wxBack();else{cT=null;$('th').className='th';draw()}toast('已删除')};
 window.wxClose=function(){host.classList.remove('open')};
