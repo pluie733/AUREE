@@ -2055,7 +2055,7 @@ body{position:relative!important;inset:auto!important;width:100%!important;heigh
 </style>
 <script>
 (function(){
-  function fit(){window.scrollTo(0,0);var vv=window.visualViewport,ih=Math.round((vv&&vv.height)||window.innerHeight),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),h=ios?Math.max(ih,(screen.height>screen.width?screen.height:screen.width)):ih;document.body.style.height=h+'px';document.documentElement.style.setProperty('--vh',ih+'px');document.documentElement.style.setProperty('--vt',Math.round((vv&&vv.offsetTop)||0)+'px');try{var hs=document.getElementById('wxc'),ae=document.activeElement,sa=hs&&hs.shadowRoot&&hs.shadowRoot.activeElement,ed=function(e){return e&&(e.tagName==='INPUT'||e.tagName==='TEXTAREA'||e.isContentEditable)},touch=ios||navigator.maxTouchPoints>0,sh=Math.max(screen.height,screen.width),kb=!!(touch&&(ed(ae)||ed(sa))&&ih<sh*0.8);if(hs)hs.classList.toggle('kb',kb);document.documentElement.classList.toggle('kb-open',kb)}catch(_){}}
+  function fit(){window.scrollTo(0,0);var vv=window.visualViewport,ih=Math.round((vv&&vv.height)||window.innerHeight),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),h=ios?Math.max(ih,(screen.height>screen.width?screen.height:screen.width)):ih;document.body.style.height=h+'px';document.documentElement.style.setProperty('--vh',ih+'px');document.documentElement.style.setProperty('--vt',Math.round((vv&&vv.offsetTop)||0)+'px');try{var hs=document.getElementById('wxc'),ae=document.activeElement,sa=hs&&hs.shadowRoot&&hs.shadowRoot.activeElement,ed=function(e){return e&&(e.tagName==='INPUT'||e.tagName==='TEXTAREA'||e.isContentEditable)},touch=ios||navigator.maxTouchPoints>0,sh=Math.max(screen.height,screen.width),kb=!!(touch&&(ed(ae)||ed(sa)));if(hs)hs.classList.toggle('kb',kb);document.documentElement.classList.toggle('kb-open',kb)}catch(_){}}
   fit();['resize','orientationchange','pageshow'].forEach(function(e){addEventListener(e,function(){setTimeout(fit,60)})});if(window.visualViewport){visualViewport.addEventListener('resize',function(){fit();setTimeout(fit,60)});visualViewport.addEventListener('scroll',fit)}document.addEventListener('focusin',function(){fit();setTimeout(fit,120);setTimeout(fit,350)},true);document.addEventListener('focusout',function(){setTimeout(fit,120);setTimeout(fit,350)},true);
 })();
 </script>
@@ -2210,19 +2210,21 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .wx-call-log{width:100%;max-height:140px;overflow:auto;margin:16px 0 0;font-size:13px;color:#666;line-height:1.6}
 .wx-call-log div{padding:5px 0;border-bottom:1px solid #eee}
 /* 键盘弹出时：将聊天窗口限制在 iOS 可视视口内，输入栏固定在键盘上方 */
-:host(.kb) .g7,:host(.kb) .k8{display:none!important}
+:host(.kb) .g7,:host(.kb) .k8,:host(.kb) .l5{display:none!important}
 :host(.kb) .app{
+  position:absolute!important;inset:0!important;
   display:flex!important;flex-direction:column!important;
-  height:100%!important;min-height:0!important;overflow:hidden!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow:hidden!important;
 }
-:host(.kb) .h7{flex:none!important}
+:host(.kb) .h7{order:1!important;flex:none!important}
 :host(.kb) .m7{
-  flex:1 1 0!important;min-height:0!important;
+  order:2!important;flex:1 1 0!important;min-height:0!important;
   overflow-y:auto!important;overscroll-behavior:contain;
   padding-bottom:12px!important;
 }
 :host(.kb) .r7{
-  flex:none!important;position:relative!important;
+  flex:none!important;position:relative!important;order:3!important;
   padding:10px 24px 12px!important;
   margin:0!important;gap:10px!important;
   background:#f7f7f8!important;
@@ -2559,7 +2561,20 @@ window.wxOpen=function(id){mgOff();var tok=window.__wxTok=(window.__wxTok||0)+1,
   (ms.length?'':(c.p?'<div class="k7">'+esc(c.p)+'</div>':''))+ms.map(function(m,i){return (i==0||m.t!=ms[i-1].t?'<div class="tm">'+m.t+'</div>':'')+mk(bb(m,i),i)}).join('')+'</div>'+
   '<div class="r7"><div class="mw"><div class="c7 l" onclick="wxV()">'+ic('mic')+'</div><small>语音</small></div><div class="f7"><div class="e" onclick="wxSk()">'+ic('smile')+'</div><input id="i" placeholder="'+(rq?'回复：'+esc(rq.slice(0,12)):'')+'"><div class="e" onclick="wxRe()">'+ic('reply')+'</div><small class="a">表情包</small><small class="z">回复</small></div><div class="c7 s'+(tb?' on':'')+'" onclick="wxSend()">'+ic('send')+'</div></div>'+(pn||tb?'<div class="ln l5"></div>':'')+
   (pn?skp():!tb?'<div style="flex:none;height:max(calc(env(safe-area-inset-bottom,0px) + 14px),38px)"></div>':'<div class="g7">'+G.map(function(x,i){return '<div data-g="'+i+'">'+ic(x[0])+x[1]+'</div>'}).join('')+'</div>');
-  $('i').value=v;var m=$('ms');if(keep)m.scrollTop=oY;else if(!hl)m.scrollTop=m.scrollHeight;else{var h=m.querySelector('.hl');if(h)h.scrollIntoView({block:'center'})}$('i').onkeydown=function(e){if(e.key=='Enter'&&$('i').value.trim())wxSend()};
+  $('i').value=v;
+  /* 输入框焦点直接控制键盘布局：不再依赖外层 document 是否能检测到 Shadow DOM 内的输入框 */
+  var chatInput=$('i');
+  chatInput.addEventListener('focus',function(){
+    host.classList.add('kb');
+  });
+  chatInput.addEventListener('blur',function(){setTimeout(function(){
+    var ae=R.activeElement;
+    if(!ae||!(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.isContentEditable)){
+      host.classList.remove('kb');host.style.removeProperty('top');host.style.removeProperty('height');
+    }
+  },180)});
+  var m=$('ms');if(keep)m.scrollTop=oY;else if(!hl)m.scrollTop=m.scrollHeight;else{var h=m.querySelector('.hl');if(h)h.scrollIntoView({block:'center'})}
+  chatInput.onkeydown=function(e){if(e.key=='Enter'&&chatInput.value.trim())wxSend()};
   msBind();
   if(!t.dataset.wxPollBound){t.dataset.wxPollBound='1';t.addEventListener('click',function(ev){var pick=ev.target.closest('[data-poll-select]'),submit=ev.target.closest('[data-poll-submit]');if(pick){ev.preventDefault();ev.stopPropagation();window.wxPollToggle(Number(pick.dataset.pollMessage),Number(pick.dataset.pollSelect));return}if(submit){ev.preventDefault();ev.stopPropagation();window.wxVote(Number(submit.dataset.pollSubmit));return}} ,true)}
   t.querySelectorAll('[data-g]').forEach(function(e){var f=G[e.dataset.g][2];e.onclick=function(){f?f():toast('这里还在装修中 🔨')}});
