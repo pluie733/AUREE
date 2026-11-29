@@ -1371,7 +1371,7 @@ function apiHTML(){
  const opts=(API.models.length?API.models:(API.model?[API.model]:[])).map(m=>`<option value="${esc(m)}" ${m===API.model?'selected':''}>${esc(m)}</option>`).join('');
  return `<div class="fieldlabel" style="color:#222;font-weight:700">① 聊天 API（OpenAI 格式 /chat/completions）</div><div class="fieldlabel">API 地址（URL）</div><div class="field"><input id="apiUrl" class="apiin" placeholder="https://api.openai.com/v1" value="${esc(API.url)}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
  <div class="fieldlabel">API Key</div><div class="field"><input id="apiKey" class="apiin" type="password" placeholder="sk-..." value="${esc(API.key)}" autocapitalize="off" autocorrect="off" spellcheck="false"><span onclick="pcApiEye()" style="cursor:pointer">👁</span></div>
- <div class="fieldlabel">模型</div><div class="field"><select id="apiModel" class="apiin">${opts||'<option value="">请先拉取模型</option>'}</select></div>
+ <div class="fieldlabel">模型</div>${apiSearch('apiModel','')}<div class="field"><select id="apiModel" class="apiin">${opts||'<option value="">请先拉取模型</option>'}</select></div>
  <button class="primary" style="background:#fff;color:#555;border:1.5px solid #ddd;margin-bottom:6px" onclick="pcApiFetch()"><span>${API.models.length?'重新拉取模型（'+API.models.length+'）':'拉取模型'}</span></button>
  <div class="fieldlabel" style="display:flex;justify-content:space-between">温度 Temperature<b id="apiTv" style="color:#555">${(+API.temp).toFixed(1)}</b></div>
  <input id="apiTemp" type="range" min="0" max="2" step="0.1" value="${API.temp}" oninput="document.getElementById('apiTv').textContent=(+this.value).toFixed(1)" style="width:100%;accent-color:#858585;margin:4px 0 6px">
@@ -1382,7 +1382,7 @@ function apiSec(k,t,hint){var o=API[k]=API[k]||{models:[]},p=k==='vis'?'v':'g',m
  return `<div class="fieldlabel" style="color:#222;font-weight:700;margin-top:20px">${t}</div><div class="hint" style="text-align:left;font-weight:500;font-size:12px;margin-bottom:6px">${hint}</div>
  <div class="fieldlabel">API 地址（留空＝用聊天 API）</div><div class="field"><input id="${p}Url" class="apiin" placeholder="https://api.openai.com/v1" value="${esc(o.url||'')}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
  <div class="fieldlabel">API Key（留空＝用聊天 Key）</div><div class="field"><input id="${p}Key" class="apiin" type="password" placeholder="sk-..." value="${esc(o.key||'')}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
- <div class="fieldlabel">模型</div><div class="field"><select id="${p}Model" class="apiin">${opts||'<option value="">请先拉取模型</option>'}</select></div>
+ <div class="fieldlabel">模型</div>${apiSearch(p+'Model',k)}<div class="field"><select id="${p}Model" class="apiin">${opts||'<option value="">请先拉取模型</option>'}</select></div>
  <button class="primary" style="background:#fff;color:#555;border:1.5px solid #ddd;margin-bottom:6px" onclick="pcApiFetchX('${k}')"><span>${ms.length?'重新拉取模型（'+ms.length+'）':'拉取模型'}</span></button>`}
 function apiExtra(){var g=API.img=API.img||{models:[]};
  return apiSec('vis','② 识图 API（可选）','发送图片时先识别画面，再把结果交给聊天模型。请选支持视觉的模型；不选模型则不识图。')+
@@ -1407,6 +1407,15 @@ window.aureGenImg=function(p,cb,charId){var g=Object.assign({},API.img||{});if(c
  run.then(function(u){aureShrink(u,1536,function(d){cb(null,d)},.88)}).catch(function(e){cb(String(e.message||e))})};
 window.aureVision=function(img){var v=API.vis||{},url=(v.url||API.url||'').replace(/\/+$/,''),key=v.key||API.key;if(!v.model||!url||!key)return null;
  return fetch(url+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:v.model,max_tokens:300,messages:[{role:'user',content:[{type:'text',text:'请用中文客观描述这张图片的内容（人物、物体、场景、文字），80字以内。'},{type:'image_url',image_url:{url:img}}]}]})}).then(function(r){return r.json()}).then(function(j){var x=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;return x?x.trim():null}).catch(function(){return null})};
+function apiSearch(id,k){var o=k?(API[k]||{}):API,n=(o.models||[]).length;
+ return `<div class="field"><input id="${id}Q" class="apiin" placeholder="🔍 搜索模型${n?'（共 '+n+' 个）':''}" oninput="pcModelFilter('${id}','${k}')" autocapitalize="off" autocorrect="off" spellcheck="false"${n?'':' disabled'}></div><div id="${id}N" class="hint" style="text-align:left;font-weight:500;font-size:12px;margin:-2px 0 6px;min-height:0"></div>`}
+window.pcModelFilter=function(id,k){var o=k?(API[k]||{}):API,list=o.models||[],sel=document.getElementById(id),qi=document.getElementById(id+'Q'),note=document.getElementById(id+'N');if(!sel)return;
+ var cur=sel.value||o.model||'',terms=((qi&&qi.value)||'').toLowerCase().split(/\s+/).filter(Boolean),
+ hit=list.filter(function(m){var s=String(m).toLowerCase();return terms.every(function(w){return s.indexOf(w)>=0})}),
+ show=hit.slice();
+ if(cur&&show.indexOf(cur)<0)show.unshift(cur);
+ sel.innerHTML=show.map(function(m){return '<option value="'+esc(m)+'"'+(m===cur?' selected':'')+'>'+esc(m)+'</option>'}).join('');
+ if(note)note.textContent=terms.length?(hit.length?'匹配 '+hit.length+' 个模型'+(hit.indexOf(cur)<0?'（当前已选模型不在结果中，仍保留）':''):'没有匹配的模型（当前已选模型仍保留）'):''};
 window.pcApiEye=function(){const k=document.getElementById('apiKey');if(k)k.type=k.type==='password'?'text':'password'};
 window.pcApiSave=function(){apiRead();if(!API.url||!API.key){replicaToast('请填写 URL 和 Key');return}if(!API.model){replicaToast('请先拉取并选择模型');return}apiSave();replicaToast('已保存')};
 window.pcApiFetch=async function(){apiRead();if(!API.url||!API.key){replicaToast('请先填写 URL 和 Key');return}
