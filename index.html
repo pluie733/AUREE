@@ -1005,7 +1005,7 @@ function render(which){
   country(){return frame('选择国家',COUNTRIES.map(c=>`<div class="settingrow" onclick="pcCountry('${c}')">${c}${c===ME.country?'<span class="chev" style="color:#555">✓</span>':''}</div>`).join(''))},
   messages(){return frame('我的消息',emptyHTML('还没有消息'),{nav:'messages'})},
    api(){return frame('API 配置',apiHTML())},
-  settings(){return frame('设置',`<div class="settingsgroup">账户</div>${[['▣','个人信息','edit'],['⬡','安全','login'],['♙','隐私','settings'],['♧','通知','notifications'],['✉','支持中心','settings']].map(x=>`<div class="settingrow" onclick="replicaPush('${x[2]}')"><span class="settingicon">${x[0]}</span>${x[1]}<span class="chev">›</span></div>`).join('')}<div class="settingsgroup">发布</div><div class="settingrow" onclick="replicaPush('saved')"><span class="settingicon">▣</span>收藏<span class="chev">›</span></div><div class="settingrow" onclick="replicaPush('profile')"><span class="settingicon">♥</span>我的发帖<span class="chev">›</span></div><div class="settingsgroup">其他</div><div class="settingrow" onclick="replicaPush('api')"><span class="settingicon">⚙</span>API 配置<span class="chev">›</span></div><div class="settingrow" onclick="replicaPush('language')"><span class="settingicon">文</span>语言<small style="margin-left:auto;color:#999;font-size:12px">${esc(aureLangName())}</small><span class="chev">›</span></div><div class="settingrow" onclick="replicaPush('terms')"><span class="settingicon">⚑</span>条款与条件<span class="chev">›</span></div>`)},
+  settings(){return frame('设置',`<div class="settingsgroup">账户</div>${[['▣','个人信息','edit'],['⬡','安全','login'],['♙','隐私','settings'],['♧','通知','notifications'],['✉','支持中心','settings']].map(x=>`<div class="settingrow" onclick="replicaPush('${x[2]}')"><span class="settingicon">${x[0]}</span>${x[1]}<span class="chev">›</span></div>`).join('')}<div class="settingsgroup">发布</div><div class="settingrow" onclick="replicaPush('saved')"><span class="settingicon">▣</span>收藏<span class="chev">›</span></div><div class="settingrow" onclick="replicaPush('profile')"><span class="settingicon">♥</span>我的发帖<span class="chev">›</span></div><div class="settingsgroup">其他</div><div class="settingrow" onclick="replicaPush('api')"><span class="settingicon">⚙</span>API 配置<span class="chev">›</span></div><div class="settingrow" onclick="aureTimeToggle()"><span class="settingicon">◷</span>时间感知<small style="margin-left:auto;color:#999;font-size:12px">${aureTimeOn()?'已开启':'已关闭'}</small><span class="chev">›</span></div><div class="hint" style="text-align:left;margin:2px 0 8px;font-size:12px">开启后，聊天里的 CHAR 能感知现实的日期、星期、时段和聊天间隔；关闭后不再告诉 CHAR 当前时间。</div><div class="settingrow" onclick="replicaPush('language')"><span class="settingicon">文</span>语言<small style="margin-left:auto;color:#999;font-size:12px">${esc(aureLangName())}</small><span class="chev">›</span></div><div class="settingrow" onclick="replicaPush('terms')"><span class="settingicon">⚑</span>条款与条件<span class="chev">›</span></div>`)},
   notifications(){return frame('通知',`<div class="hint" style="text-align:left;margin:4px 0 16px">管理 AURE 的消息提醒。开启后，新消息可在应用内弹窗显示；允许系统通知后，也可尝试显示手机系统通知。</div><div class="settingrow" style="cursor:pointer" onclick="aureNotifToggle('enabled')"><span style="flex:1">消息弹窗提醒</span><span style="color:#777">${aureNotifGet().enabled?'已开启':'已关闭'}</span><span class="chev">›</span></div><div class="settingrow" style="cursor:pointer" onclick="aureNotifPermission()"><span style="flex:1">手机系统通知权限</span><span style="color:#888;font-size:12px">${aureNotifPermissionLabel()}</span><span class="chev">›</span></div><div class="settingrow" style="cursor:pointer" onclick="aureNotifToggle('preview')"><span style="flex:1">显示消息内容</span><span style="color:#777">${aureNotifGet().preview?'开启':'关闭'}</span><span class="chev">›</span></div><button class="primary" style="margin-top:22px" onclick="aureNotifTest()"><span>发送测试通知</span></button><button class="primary" style="margin-top:10px;background:#f0f0f2;color:#333" onclick="aureNotifCompose()"><span>弹窗发送一条消息</span></button><div class="hint" style="margin-top:16px;text-align:left">说明：应用内弹窗可直接使用。手机系统通知需要 HTTPS 环境及用户授权；应用关闭后的远程推送还需要服务器推送服务支持。</div>`)},
   language(){return frame('语言',`<div class="hint" style="text-align:left;margin:4px 0 14px">选择 AURE 的显示语言。选择后会自动保存，并立即应用到支持语言切换的界面。</div><div class="settingsgroup">自动</div>${AURE_LANGS.slice(0,1).concat(AURE_LANGS.slice(1)).map(x=>`<div class="settingrow" onclick="aureSetLang('${x.code}')"><span style="flex:1">${x.native}</span><small style="color:#999;font-size:12px;margin-right:8px">${x.label}</small>${aureGetLang()===x.code?'<span class="chev" style="color:#222">✓</span>':'<span class="chev">›</span>'}</div>`).join('')}<div class="hint" style="margin-top:16px;text-align:left">当前语言：${esc(aureLangName())}<br>语言偏好保存在此设备中，重新打开后仍会生效。</div>`)},
   pay(){return payHTML()},
@@ -1213,6 +1213,8 @@ window.payOk=function(){var n=root.querySelector('#py_n').value.trim(),t=root.qu
 window.payMenu=function(id){if(!confirm('删除这张银行卡？'))return;payCards=payCards.filter(function(c){return c.id!==id});paySave();render('pay')};
 function aureNotifGet(){var d={enabled:true,preview:true};try{var v=JSON.parse(localStorage.getItem('aure_notification_settings_v1')||'{}');if(typeof v.enabled==='boolean')d.enabled=v.enabled;if(typeof v.preview==='boolean')d.preview=v.preview}catch(e){}return d}
 function aureNotifSet(d){try{localStorage.setItem('aure_notification_settings_v1',JSON.stringify(d))}catch(e){}}
+function aureTimeOn(){try{return localStorage.getItem('aure_time_aware_v1')!=='0'}catch(e){return true}}
+window.aureTimeToggle=function(){var on=!aureTimeOn();try{localStorage.setItem('aure_time_aware_v1',on?'1':'0')}catch(e){}render('settings');replicaToast(on?'时间感知已开启':'时间感知已关闭')};
 window.aureNotifToggle=function(k){var d=aureNotifGet();d[k]=!d[k];aureNotifSet(d);render('notifications');replicaToast(d[k]?'已开启':'已关闭')};
 function aureNotifPermissionLabel(){if(!('Notification'in window))return'当前环境不支持';return Notification.permission==='granted'?'已允许':Notification.permission==='denied'?'已拒绝':'未授权'}
 window.aureNotifPermission=function(){if(!('Notification'in window)){replicaToast('当前浏览器不支持系统通知');return}if(!window.isSecureContext){replicaToast('系统通知需要 HTTPS 页面');return}Notification.requestPermission().then(function(v){render('notifications');replicaToast(v==='granted'?'系统通知已允许':v==='denied'?'系统通知权限被拒绝':'尚未授权')}).catch(function(){replicaToast('无法请求通知权限')})};
@@ -1884,7 +1886,7 @@ h3{display:flex;justify-content:space-between;align-items:baseline;font-size:16p
 .sr{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0}.sr b{font-size:14px}.sw{flex:none;width:44px;height:26px;border-radius:13px;background:#ddd;position:relative}.sw:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:#888}.sw.on:after{left:21px}
 .np{text-align:center;padding-top:16px}.np .cv{width:78%;max-width:300px;aspect-ratio:1;border-radius:6px;margin:0 auto 34px}.np b{display:block;font-size:20px}.np small{color:#999;font-size:13px}.pb2{height:3px;background:#e4e4e6;margin:30px 6px 26px;border-radius:2px}.pb2 i{display:block;height:100%;width:0;background:#777}
 .npc{display:flex;justify-content:space-around;align-items:center}.npc button{width:44px;height:44px;display:grid;place-items:center;font-size:20px}.npc .pp{width:64px;height:64px;border-radius:50%;background:#888;color:#fff}.npc .pp svg{width:26px;height:26px}
-#aureNotes #anClose{top:80px!important;right:12px!important}
+#aureNotes .an-phone{padding-top:env(safe-area-inset-top,0px)}#aureNotes #anClose{position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;right:54px!important;z-index:30!important}#aureNotes .an-phone:has(#anHeadAction[style*="none"]) #anClose{right:14px!important}
 #music .cv{background:#e6e6e6!important}#music .cv:after{display:none}
 #music .art i.photo,#music .singer-photo{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 #music .singer-photo{width:72px!important;height:72px!important;border-radius:50%!important;flex:none;background-color:#e7e7e7!important}
@@ -2825,6 +2827,7 @@ function timeNote(ms){var now=Date.now(),us=ms.filter(function(m){return m.me&&m
  if(lc)n+='你上一次回复是'+aureDur(now-lc.ts)+'前；';
  if(lu&&now-lu.ts>=6e4)n+='用户最后一条消息是'+aureDur(now-lu.ts)+'前发的；';
  return n?'【对话时间线】'+n+'请据此自然体现时间感（比如隔了很久会问候或感慨，刚聊过则直接接话），不要生硬报时。':''}
+function wxTimeOn(id){try{return localStorage.getItem('aure_time_aware_v1')!=='0'}catch(e){return true}}
 function wxAutoTrOn(id){try{var a=JSON.parse(localStorage.getItem('aure_chat_settings_v1')||'{}'),o=a[id];return !(o&&o.autoTr===false)}catch(e){return true}}
 function wxNeedTr(x){x=String(x||'');var cjk=(x.match(/[\u4e00-\u9fff]/g)||[]).length,oth=(x.match(/[A-Za-z\u00C0-\u024F\u0400-\u04FF\u3040-\u30FF\uAC00-\uD7AF]/g)||[]).length;return oth>=3&&oth>cjk}
 function wxAutoTr(o,id,cb){if(!o||o.me||o.sys||o.st||o.big||o.card||o.loc||o.img||o.gen||o.v||!o.x||o.tr||!wxAutoTrOn(id)||!wxNeedTr(o.x))return;llm('你是翻译器。把给你的文字翻译成简体中文。只输出译文，不要任何解释。',[{role:'user',content:o.x}],500,function(x){if(x){o.tr=x;try{cb&&cb()}catch(e){}}})}
@@ -2837,7 +2840,7 @@ function aiReply(c,ms,done){if(window._visP){var pp=window._visP;window._visP=nu
  if(!A.url||!A.key||!A.model){setTimeout(function(){done(null)},900);return}
  var hist=ms.filter(function(m){return m.x||m.st||m.img||m.v}).slice(-30).map(function(m){var t=(m.v&&m.x?(m.me?'[用户发送了一条语音消息，内容：'+m.x+']':'[语音] '+m.x):m.x)||(m.st?(m.me?'[用户发送了一个表情包]':'[你发送了一个表情包]'):m.img?'[用户发送了一张图片'+(m.desc?'，识图结果：'+m.desc:'')+']':'[用户发送了一条语音]');if(m.q)t='（引用：'+String(m.q).slice(0,30)+'）'+t;return {role:m.me?'user':'assistant',content:t}});
  var nc=wxNarrationCfg(c.id),narrationRule=nc.enabled?'【线上旁白模式·已开启】旁白和台词分开排版：每段旁白必须使用全角括号（……）单独成行，完整的一段旁白保持为一个段落，不要拆成多条短句或多个气泡；角色台词另起一行，不加括号。旁白以当前动作和情境为准，通常1段即可，不强制凑字数（目标约 '+nc.words+' 字，允许自然浮动）；对话简洁自然，回应 USER 当前内容。只描写 CHAR 自己及客观环境，不得替 USER 描写动作、想法、情绪或决定。禁止把旁白和台词混在同一行，禁止连续堆叠无意义旁白。':'【线上旁白模式·已关闭】保持即时聊天，只发送角色自然对话，不写动作、神态、环境等括号旁白。';
- var sys='你是「'+c.n+'」，正在聊天软件里和用户聊天。'+aurePersonaLayer(c.n,personaForChat(c),'chat')+userNote(c)+timeNote(ms)+'【发消息格式】自然分段：一段完整旁白单独一行，台词另起一行；不要把一段旁白拆成多行，不要强制每句不超过20字。通常回复1段旁白加1至3句台词，按情境调整；'+narrationRule+'。【红包与转账】当剧情和对话自然适合时，你可以主动给 USER 发红包或转账，不要每次都发，也不要为了触发功能而生硬提及。需要实际发送时，必须单独输出一行特殊格式：[红包:金额|祝福语] 或 [转账:金额|备注]；金额使用数字，单位元，例如 [红包:88.88|买杯咖啡]。只有你确实决定发送时才输出标签；普通聊天不要输出标签。标签会生成可点击的聊天支付卡片。'+stkPrompt()+voicePrompt()+extraPrompt(c)+qualityNote(ms);
+ var sys='你是「'+c.n+'」，正在聊天软件里和用户聊天。'+aurePersonaLayer(c.n,personaForChat(c),'chat')+userNote(c)+(wxTimeOn(c.id)?timeNote(ms):'')+(wxTimeOn(c.id)?'':'\u2060\u2060')+'【发消息格式】自然分段：一段完整旁白单独一行，台词另起一行；不要把一段旁白拆成多行，不要强制每句不超过20字。通常回复1段旁白加1至3句台词，按情境调整；'+narrationRule+'。【红包与转账】当剧情和对话自然适合时，你可以主动给 USER 发红包或转账，不要每次都发，也不要为了触发功能而生硬提及。需要实际发送时，必须单独输出一行特殊格式：[红包:金额|祝福语] 或 [转账:金额|备注]；金额使用数字，单位元，例如 [红包:88.88|买杯咖啡]。只有你确实决定发送时才输出标签；普通聊天不要输出标签。标签会生成可点击的聊天支付卡片。'+stkPrompt()+voicePrompt()+extraPrompt(c)+qualityNote(ms);
  var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},45000);
  fetch(A.url.replace(/\/+$/,'')+'/chat/completions',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+A.key},
   body:JSON.stringify({model:A.model,temperature:A.temp==null?0.75:A.temp,max_tokens:nc.enabled?Math.min(5000,Math.max(500,nc.words*4+500)):1200,messages:[{role:'system',content:sys}].concat(hist)})})
@@ -3824,7 +3827,7 @@ window.aureNow=function(full){var d=new Date(),h=d.getHours(),p=h<5?'凌晨':h<8
 var of=window.fetch;
 window.fetch=function(u,o){try{if(o&&typeof o.body==='string'&&/\/chat\/completions\/?$/.test(String(u))){
  var j=JSON.parse(o.body),m=j.messages;
- if(m&&m[0]&&m[0].role==='system'&&String(m[0].content).indexOf('【现实时间】')<0){m[0].content=String(m[0].content)+'\n\n'+aureNow(/^你是「/.test(m[0].content));o=Object.assign({},o,{body:JSON.stringify(j)})}}}catch(e){}
+ if(m&&m[0]&&m[0].role==='system'&&String(m[0].content).indexOf('\u2060\u2060')>=0){m[0].content=String(m[0].content).replace(/\u2060\u2060/g,'');o=Object.assign({},o,{body:JSON.stringify(j)})}else if(m&&m[0]&&m[0].role==='system'&&String(m[0].content).indexOf('【现实时间】')<0){m[0].content=String(m[0].content)+'\n\n'+aureNow(/^你是「/.test(m[0].content));o=Object.assign({},o,{body:JSON.stringify(j)})}}}catch(e){}
  return of.call(window,u,o)};
 })();
 </script>
@@ -4116,7 +4119,6 @@ window.aureBooksOpen=open;window.aureBooksClose=close;
 </style>
 <div id="aureNotes" aria-label="AURE Notes">
  <div class="an-phone">
-  <div id="anStatus"><span>9:41</span><span>●●● ▰</span></div>
   <button id="anClose">⌂ 桌面</button>
   <header id="anHead"><span id="anTitle">AURE Notes</span><button id="anHeadAction" data-an="search">⌕</button></header>
   <main id="anBody"></main>
@@ -6990,6 +6992,10 @@ var rm=new URLSearchParams(location.search).get('room');if(rm){setTimeout(functi
 #cpl .cp_sh>div{background:#fff!important;color:#222!important}
 #cpl .cp_sh input,#cpl .cp_sh select{border:1px solid #eee!important;background:#f7f7f7!important;color:#222!important}
 #cpl .cp_toast{background:#222!important}
+#cpl .cp_nav{height:calc(66px + env(safe-area-inset-bottom,0px))!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;box-sizing:border-box!important;align-items:center!important}
+#cpl .cp_bd{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}#cpl .cp_bd.cp_nt{bottom:0!important}
+#cpl .cp_tab{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:56px}
+#cpl .cp_fab{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 #cplApp .ic.cpl-app-icon{width:100%;height:100%;border-radius:22%;background-color:#fff!important;background-image:var(--cpl-art)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;border:1px solid #eee;box-shadow:0 2px 7px #0000000a}
 </style>
 
