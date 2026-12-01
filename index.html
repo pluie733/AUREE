@@ -3390,6 +3390,15 @@ setInterval(tick,1000);tick();
 all();setTimeout(all,80);window.addEventListener('resize',all);window.addEventListener('orientationchange',all);
 })();
 </script>
+<style id="wb-css-kbfix">
+/* 视频问题：iOS 键盘弹出时「编辑设定」弹窗被键盘盖住 / 页面闪白。
+   ① 输入框字号 ≥16px，避免 iOS 聚焦时自动放大页面；② 用 visualViewport 让弹窗层只占键盘上方可视区域 */
+#wb .wbs input,#wb .wbs textarea{font-size:16px!important}
+#wb.kb{bottom:auto!important;padding-bottom:8px!important}
+#wb.kb .wbs>div{max-height:100%!important;padding-bottom:14px!important;scroll-padding-bottom:80px}
+#wb .wbs>div{overscroll-behavior:contain}
+#wb .wbs .bt{position:sticky;bottom:-14px;padding:10px 0 2px;background:linear-gradient(180deg,rgba(246,246,246,0),#f6f6f6 30%)}
+</style>
 <style id="wb-css">
 .pic-wb{background-image:url(data:image/jpeg;base64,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)!important;background-size:cover!important;background-color:rgb(253, 253, 253)!important}
 #wb{position:fixed;inset:0;z-index:97;display:none;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(min(env(safe-area-inset-bottom,0px),8px) + 10px);background:rgba(205,205,210,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;color:#3a3a3c}
@@ -3445,7 +3454,8 @@ if(!D||!D.books)D={g:1,cfg:[{m:'always',d:6,x:0},{m:'key',d:6,x:0},{m:'key',d:2,
 function sv(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(m){var t=$('wbT');t.textContent=m;t.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(function(){t.style.display='none'},1600)}
-var V={b:null,f:0,del:0,sel:{}};
+var V={b:null,f:0,sf:0,del:0,sel:{}};
+function scopeTag(x){return x.scope==='selected'?'指定 '+((x.chars||[]).length)+' 角色':'全局'}
 function bk(){return D.books.filter(function(b){return b.id===V.b})[0]}
 function pad(n){return('0'+n).slice(-2)}
 function hint(p){var c=D.cfg[p];return(c.m==='always'?'每次对话都读取':'最近 '+c.d+' 条消息里出现触发词才读取')+(c.x>0?'，每条最多 '+c.x+' 字':'，读取全文')}
@@ -3461,11 +3471,14 @@ function draw(){var b=bk(),L,on,tot,ch='';
   L=es.map(function(e,i){return row(pad(i+1),e.on&&b.on,e.t,e.k?'触发词：'+e.k:'常驻 · 无触发词',POS[e.p],'e|'+e.id,'tg|e|'+e.id)});
   on=b.es.filter(function(e){return e.on}).length;tot=b.es.length;
   ch='<div class="wbc"><span data-a="f|0" class="'+(V.f?'':'on')+'">全部</span>'+[0,1,2].map(function(p){return'<span data-a="f|'+(p+1)+'" class="'+(V.f===p+1?'on':'')+'">'+POS[p]+' · '+(D.cfg[p].m==='always'?'常驻':'关键词')+'</span>'}).join('')+'</div>'}
- else{L=D.books.map(function(x,i){if(V.del){var sl=V.sel[x.id];return row(sl?'✓':pad(i+1),sl,x.n,x.es.length+' 条设定',sl?'已选':'选择','sel|'+x.id,'sel|'+x.id)}return row(pad(i+1),x.on,x.n,x.es.length+' 条设定 · '+x.es.filter(function(e){return e.on}).length+' 条启用','›','bk|'+x.id,'tg|b|'+x.id)});
+ else{var bl=D.books.filter(function(x){var sel=x.scope==='selected';return!V.sf||(V.sf===1?!sel:sel)});
+  var nG=D.books.filter(function(x){return x.scope!=='selected'}).length;
+  ch='<div class="wbc">'+[['全部',D.books.length,0],['全局',nG,1],['角色专属',D.books.length-nG,2]].map(function(t){return'<span data-a="sf|'+t[2]+'" class="'+(V.sf===t[2]?'on':'')+'">'+t[0]+' · '+t[1]+'</span>'}).join('')+'</div>';
+  L=bl.map(function(x,i){if(V.del){var sl=V.sel[x.id];return row(sl?'✓':pad(i+1),sl,x.n,x.es.length+' 条设定',sl?'已选':'选择','sel|'+x.id,'sel|'+x.id)}return row(pad(i+1),x.on,x.n,x.es.length+' 条设定 · '+x.es.filter(function(e){return e.on}).length+' 条启用',scopeTag(x)+' ›','bk|'+x.id,'tg|b|'+x.id)});
   on=D.books.filter(function(x){return x.on}).length;tot=D.books.length}
  R.innerHTML='<div class="wbw"><div class="wbt"><b class="bk" data-a="'+(b?'back':'close')+'">&#8249;</b><i data-a="close"></i><i></i><i></i><u data-a="close"></u></div>'
  +'<div class="wbb"'+(b?' data-a="be"':'')+'>'+ART+'<b>'+esc(b?b.n:'世界书')+'</b><small>'+(b?'WORLD BOOK · 点击编辑':(window.aureCurrentChatId?'WORLD BOOK · 当前聊天角色绑定':'WORLD BOOK · 全局与角色专属'))+'</small></div>'+ch
- +'<div class="wbl">'+(L.length?L.join(''):'<div class="wbe">还没有内容，点下方 ＋ 添加</div>')+'</div>'
+ +'<div class="wbl">'+(L.length?L.join(''):'<div class="wbe">'+(!b&&V.sf?'没有符合筛选的世界书':'还没有内容，点下方 ＋ 添加')+'</div>')+'</div>'
  +(!b&&V.del?'<div class="wbp"><div class="wbd" data-a="dall">全选</div><div class="wbd dg" data-a="ddo">删除所选 ('+Object.keys(V.sel).length+')</div><div class="wbd" data-a="deln">完成</div><s></s><span>'+on+' / '+tot+'</span></div></div>':'<div class="wbp"><div class="wbg"><i style="width:'+(tot?Math.round(on/tot*100):0)+'%"></i></div><div class="wbq" data-a="add">'+ICP+'</div><div class="wbq" data-a="cfg">'+ICS+'</div><div class="wbq" data-a="imp" title="导入文件">'+ICI+'</div>'+(b?'':'<div class="wbq dg" data-a="deln" title="整本删除">'+ICD+'</div>')+'<s></s><span>'+on+' / '+tot+' 启用</span></div></div>')}
 function sh(h,fn){var o=R.querySelector('.wbs');if(o)o.remove();o=document.createElement('div');o.className='wbs';o.innerHTML='<div>'+h+'</div>';R.appendChild(o);
  o.addEventListener('click',function(e){var s=e.target.closest('[data-s]');if(e.target===o)return o.remove();if(s&&fn(s.dataset.s,o)===0)o.remove()});return o}
@@ -3541,7 +3554,7 @@ function wbImport(){var inp=document.createElement('input');inp.type='file';inp.
  inp.click()}
 R.addEventListener('click',function(e){var el=e.target.closest('[data-a]');if(!el||e.target.closest('.wbs'))return;var p=el.dataset.a.split('|'),k=p[0],b=bk();
  if(k==='close'){V.del=0;V.sel={};return close()}if(k==='back'){V.b=null;V.f=0}
- else if(k==='deln'){V.del=V.del?0:1;V.sel={}}else if(k==='sel'){if(V.sel[p[1]])delete V.sel[p[1]];else V.sel[p[1]]=1}else if(k==='dall'){var allSel=D.books.length&&D.books.every(function(y){return V.sel[y.id]});V.sel={};if(!allSel)D.books.forEach(function(y){V.sel[y.id]=1})}else if(k==='ddo'){var ids=Object.keys(V.sel);if(!ids.length){toast('请先点选要删除的世界书');return}if(!confirm('整本删除所选 '+ids.length+' 本世界书及其全部设定？此操作不能撤销。'))return;D.books=D.books.filter(function(y){return !V.sel[y.id]});V.sel={};V.del=0;sv();toast('已删除 '+ids.length+' 本世界书')}else if(k==='bk'){V.b=p[1];V.f=0}else if(k==='f')V.f=+p[1];
+ else if(k==='deln'){V.del=V.del?0:1;V.sel={}}else if(k==='sel'){if(V.sel[p[1]])delete V.sel[p[1]];else V.sel[p[1]]=1}else if(k==='dall'){var allSel=D.books.length&&D.books.every(function(y){return V.sel[y.id]});V.sel={};if(!allSel)D.books.forEach(function(y){V.sel[y.id]=1})}else if(k==='ddo'){var ids=Object.keys(V.sel);if(!ids.length){toast('请先点选要删除的世界书');return}if(!confirm('整本删除所选 '+ids.length+' 本世界书及其全部设定？此操作不能撤销。'))return;D.books=D.books.filter(function(y){return !V.sel[y.id]});V.sel={};V.del=0;sv();toast('已删除 '+ids.length+' 本世界书')}else if(k==='bk'){V.b=p[1];V.f=0}else if(k==='f')V.f=+p[1];else if(k==='sf')V.sf=+p[1];
  else if(k==='tg'){e.stopPropagation();if(p[1]==='b'){var x=D.books.filter(function(y){return y.id===p[2]})[0];x.on=x.on?0:1}else{var q=b.es.filter(function(y){return y.id===p[2]})[0];q.on=q.on?0:1}sv()}
  else if(k==='e')return esheet(b.es.filter(function(y){return y.id===p[1]})[0]);
  else if(k==='add')return b?esheet():bsheet();else if(k==='be')return bsheet(b);else if(k==='cfg')return csheet();else if(k==='imp')return wbImport();
@@ -3572,6 +3585,30 @@ document.addEventListener('change',function(e){if(e.target&&e.target.id==='tkava
 window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wb]');if(!a||document.documentElement.classList.contains('edit'))return;e.stopImmediatePropagation();e.preventDefault();open()},true);
 })();
 </script>
+<script id="wb-kbfix-js">
+(function(){
+ var R=document.getElementById('wb'),vv=window.visualViewport,t1,t2;
+ if(!R)return;
+ function fit(){
+  var sheet=R.querySelector('.wbs');
+  if(!sheet||!vv){R.classList.remove('kb');R.style.removeProperty('top');R.style.removeProperty('height');return}
+  var kb=window.innerHeight-vv.height-vv.offsetTop;
+  if(kb>80||vv.height<window.innerHeight-80){
+   R.classList.add('kb');R.style.top=vv.offsetTop+'px';R.style.height=vv.height+'px';
+   try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}catch(e){}
+   var a=document.activeElement;
+   if(a&&sheet.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)){
+    clearTimeout(t2);t2=setTimeout(function(){try{a.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},80)
+   }
+  }else{R.classList.remove('kb');R.style.removeProperty('top');R.style.removeProperty('height')}
+ }
+ if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+ R.addEventListener('focusin',function(){clearTimeout(t1);t1=setTimeout(fit,60);setTimeout(fit,320)});
+ R.addEventListener('focusout',function(){clearTimeout(t1);t1=setTimeout(fit,120);setTimeout(fit,380)});
+ try{new MutationObserver(fit).observe(R,{childList:true})}catch(e){}
+})();
+</script>
+
 
 <style id="repo-css">
 #repo{position:fixed;inset:0;z-index:98;display:none;flex-direction:column;padding-top:calc(env(safe-area-inset-top,0px) + 8px);background-color:#e3e3e5;background-image:linear-gradient(rgba(255,255,255,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.45) 1px,transparent 1px);background-size:20px 20px;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;color:#222}
@@ -6417,7 +6454,7 @@ if(document.readyState!='loading')mount();else document.addEventListener('DOMCon
 .ab-intro small{color:#999;letter-spacing:.16em;font-size:9px}
 .ab-intro h2{font-size:23px;margin:8px 0 5px;font-weight:650}
 .ab-intro p{font-size:12px;color:#85858d;line-height:1.6}
-.ab-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#e8e8ec;border-radius:15px;margin:14px 0}
+.ab-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:5px;background:#e8e8ec;border-radius:15px;margin:14px 0}
 .ab-tabs button{border:0;background:transparent;padding:11px 8px;border-radius:11px;color:#777;font-size:13px;font-weight:600}
 .ab-tabs button.active{background:#fff;color:#222;box-shadow:0 2px 8px #0000000b}
 .ab-card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #00000008}
@@ -6439,6 +6476,16 @@ if(document.readyState!='loading')mount();else document.addEventListener('DOMCon
 .ab-actions button.primary{background:#252529;color:#fff}
 .ab-upload input{display:none}
 .ab-note{font-size:10px;color:#a0a0a5;line-height:1.6;margin-top:10px}
+
+/* 桌面美化预览 + 源码提取 */
+.ab-tabs button small{font-size:10px;font-weight:400;opacity:.7}
+.ab-tabs button{line-height:1.35;padding:9px 4px;font-size:12.5px}
+.ab-desk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.ab-desk i{display:block;aspect-ratio:1;border-radius:14px;background:#fff;box-shadow:0 2px 7px #0000000d;margin-bottom:5px}
+.ab-desk span{font-size:10.5px;color:#222}
+#abCssText{font-size:16px!important}
+#abSrcText{width:100%;margin-top:10px;padding:11px;border:1px solid #e8e8eb;border-radius:12px;background:#fafafa;color:#333;font:11px/1.55 ui-monospace,Menlo,monospace;resize:vertical;-webkit-user-select:text;user-select:text}
+.ab-actions.three{grid-template-columns:1fr 1fr 1fr}
 @media(min-width:600px){#aureBeautify{left:50%;width:430px;transform:translateX(-50%);border-left:1px solid #ddd;border-right:1px solid #ddd}}
 /* 线上美化：对聊天/内容类页面提供统一的外观变量 */
 :root{--aure-online-accent:#7777a8;--aure-online-bg:#f4f4f6;--aure-online-bubble:#ffffff;--aure-online-mine:#e5e5f2;--aure-online-radius:18px;--aure-online-font:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
@@ -6498,7 +6545,7 @@ body.aure-offline-beautified .app .sbar button.cr2{
  <div id="abTop"><strong>AURE 美化</strong><button id="abClose" aria-label="关闭">×</button></div>
  <div id="abScroll">
   <div class="ab-intro"><small>PERSONAL APPEARANCE STUDIO</small><h2>让界面更像你的风格</h2><p>线上美化与线下美化独立保存，修改后可预览，也可以随时恢复默认。</p></div>
-  <div class="ab-tabs"><button type="button" data-abmode="online" class="active">线上美化 · 聊天</button><button type="button" data-abmode="offline">线下美化 · 线下剧情</button></div>
+  <div class="ab-tabs"><button type="button" data-abmode="online" class="active">线上美化<br><small>聊天</small></button><button type="button" data-abmode="offline">线下美化<br><small>剧情</small></button><button type="button" data-abmode="desktop">桌面美化<br><small>主屏</small></button></div>
   <div id="abModeDesc" class="ab-muted">线上美化：只作用于 Chat 聊天页（气泡、字体、聊天背景），这里导入的 CSS 也只在聊天里生效，不会影响线下剧情。</div>
   <section class="ab-card">
    <h3>快速风格</h3>
@@ -6511,25 +6558,34 @@ body.aure-offline-beautified .app .sbar button.cr2{
   </section>
   <section class="ab-card">
    <h3>细节调整</h3>
-   <label class="ab-row"><span>主色调</span><input type="color" id="abAccent" value="#7777a8"></label>
-   <label class="ab-row"><span>页面背景</span><input type="color" id="abBackground" value="#f4f4f6"></label>
-   <label class="ab-row"><span>对方气泡</span><input type="color" id="abBubble" value="#ffffff"></label>
-   <label class="ab-row"><span>我的气泡</span><input type="color" id="abMine" value="#e5e5f2"></label>
-   <label class="ab-row"><span>圆角程度</span><input type="range" id="abRadius" min="8" max="30" value="18"><b id="abRadiusValue">18</b></label>
+   <label class="ab-row"><span id="abL1">主色调</span><input type="color" id="abAccent" value="#7777a8"></label>
+   <label class="ab-row"><span id="abL2">页面背景</span><input type="color" id="abBackground" value="#f4f4f6"></label>
+   <label class="ab-row"><span id="abL3">对方气泡</span><input type="color" id="abBubble" value="#ffffff"></label>
+   <label class="ab-row" id="abMineRow"><span id="abL4">我的气泡</span><input type="color" id="abMine" value="#e5e5f2"></label>
+   <label class="ab-row"><span id="abL5">圆角程度</span><input type="range" id="abRadius" min="8" max="30" value="18"><b id="abRadiusValue">18</b></label>
    <label class="ab-row"><span>字体</span><select id="abFont"><option value="system">系统默认</option><option value="rounded">圆润字体</option><option value="serif">衬线字体</option></select></label>
-   <div class="ab-row"><span>自定义背景图片</span><label class="ab-upload">选择图片<input type="file" id="abImage" accept="image/*"></label></div>
+   <div class="ab-row"><span id="abL6">自定义背景图片</span><label class="ab-upload">选择图片<input type="file" id="abImage" accept="image/*"></label></div>
    <div class="ab-note" id="abImageNote">背景图片仅保存在当前设备。建议选择尺寸适中的图片。</div>
-   <div class="ab-row"><span>导入美化文件</span><label class="ab-upload">选择 CSS / DOCX / TXT<input type="file" id="abCssFile" accept=".css,.txt,.docx,text/css,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div>
-   <div class="ab-note">支持直接导入 .css 文件；.txt 和 .docx 请将 CSS 代码作为正文内容。导入后会先预览，点击“保存并应用”才会生效。</div>
+   <div class="ab-row"><span>导入美化文件</span><label class="ab-upload">选择 CSS / JSON / DOCX / TXT<input type="file" id="abCssFile" accept=".css,.txt,.docx,.json,text/css,text/plain,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div>
+   <div class="ab-note">支持 .css / .txt / .docx（CSS 代码作为正文）和 .json 美化包。导入后会先预览，点击“保存并应用”才会生效。当前标签（线上 / 线下 / 桌面）决定导入 CSS 的作用范围。</div>
    <textarea id="abCssText" rows="6" spellcheck="false" placeholder="也可以直接粘贴 CSS 代码…" style="width:100%;margin-top:10px;padding:11px;border:1px solid #e8e8eb;border-radius:12px;background:#fafafa;color:#333;font:11px/1.55 ui-monospace,monospace;resize:vertical"></textarea>
    <div class="ab-actions"><button type="button" id="abCssPreview">预览导入 CSS</button><button type="button" id="abCssClear">清除导入 CSS</button></div>
    <div class="ab-note" id="abCssStatus">当前模式尚未导入 CSS。</div>
   </section>
   <section class="ab-card">
    <h3>实时预览</h3>
-   <div class="ab-preview" id="abPreview"><div class="ab-bubble">你好，今天也要开心。</div><div class="ab-bubble mine">把界面换成喜欢的样子 ✧</div></div>
+   <div class="ab-preview" id="abPreview"><div class="ab-bubble">你好，今天也要开心。</div><div class="ab-bubble mine">把界面换成喜欢的样子 ✧</div><div class="ab-desk" id="abDesk" style="display:none"><div><i></i><span>应用</span></div><div><i></i><span>音乐</span></div><div><i></i><span>世界书</span></div><div><i></i><span>美化</span></div></div></div>
    <div class="ab-actions"><button type="button" id="abReset">恢复本模式默认</button><button type="button" class="primary" id="abSave">保存并应用</button></div>
    <div class="ab-note" id="abStatus">尚未修改 · 设置自动保存在当前设备</div>
+  </section>
+  <section class="ab-card" id="abSrcCard">
+   <h3>提取美化源码 · 整套导入导出</h3>
+   <div class="ab-muted">把当前正在生效的美化提取成可复制、可下载的 CSS 源码；也可以把线上 / 线下 / 桌面三套打包成 JSON，换设备或分享给朋友后一键导入。</div>
+   <div class="ab-actions"><button type="button" id="abSrcShow">提取当前标签源码</button><button type="button" id="abSrcAll">提取整套（JSON）</button></div>
+   <textarea id="abSrcText" rows="9" readonly spellcheck="false" placeholder="点击上方按钮，源码会显示在这里…"></textarea>
+   <div class="ab-actions three"><button type="button" id="abSrcCopy">复制</button><button type="button" id="abSrcDl">下载文件</button><button type="button" id="abSrcToEdit">放入编辑框</button></div>
+   <div class="ab-row"><span>导入整套美化包</span><label class="ab-upload">选择 JSON<input type="file" id="abPkgFile" accept=".json,.txt,application/json,text/plain"></label></div>
+   <div class="ab-note" id="abSrcStatus">未提取。图片以内嵌方式保存，复制 / 下载时包含完整数据，文本框内仅显示占位。</div>
   </section>
  </div>
 </div>
@@ -6540,8 +6596,13 @@ body.aure-offline-beautified .app .sbar button.cr2{
  if(!root)return;
  var defaults={
   online:{accent:'#7777a8',background:'#f4f4f6',bubble:'#ffffff',mine:'#e5e5f2',radius:18,font:'system',image:'',css:''},
-  offline:{accent:'#7777a8',background:'#f2f2f5',bubble:'#ffffff',mine:'#e5e5f2',radius:18,font:'system',image:'',css:''}
+  offline:{accent:'#7777a8',background:'#f2f2f5',bubble:'#ffffff',mine:'#e5e5f2',radius:18,font:'system',image:'',css:''},
+  desktop:{accent:'#1c1c1e',background:'#f2f2f5',bubble:'#ffffff',mine:'#e5e5f2',radius:14,font:'system',image:'',css:''}
  };
+ var MODES=['online','offline','desktop'],MNAME={online:'线上',offline:'线下',desktop:'桌面'};
+ function mname(){return MNAME[mode]||'线上'}
+ function modeDesc(){return mode==='online'?'线上美化：只作用于 Chat 聊天页（气泡、字体、聊天背景），这里导入的 CSS 也只在聊天里生效，不会影响线下剧情和桌面。':mode==='offline'?'线下美化：只作用于线下剧情页（剧情气泡、输入栏、背景），这里导入的 CSS 也只在线下剧情里生效，不会影响聊天和桌面。仅保存在当前设备。':'桌面美化：只作用于主屏幕（壁纸、图标圆角与文字、Dock、小组件），这里导入的 CSS 作用于桌面页面，不会影响聊天与线下剧情。仅保存在当前设备。'}
+ function labels(){var d=mode==='desktop';$('abL1').textContent=d?'图标文字颜色':'主色调';$('abL2').textContent=d?'壁纸底色':'页面背景';$('abL3').textContent=d?'Dock / 小组件底色':'对方气泡';$('abL4').textContent='我的气泡';$('abMineRow').style.display=d?'none':'';$('abL5').textContent=d?'图标圆角':'圆角程度';$('abL6').textContent=d?'桌面壁纸图片':'自定义背景图片'}
  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
  function cfg(){return Object.assign({},defaults[mode],saved[mode]||{})}
  function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){status('存储空间不足，请换一张较小的背景图片后重试。')}}
@@ -6555,10 +6616,13 @@ body.aure-offline-beautified .app .sbar button.cr2{
   preview();
  }
  function preview(){
-  var c=readControls(),p=$('abPreview');
+  var c=readControls(),p=$('abPreview'),d=mode==='desktop',bs=p.querySelectorAll('.ab-bubble'),dk=$('abDesk');
   p.style.background=c.image?'center/cover no-repeat url("'+c.image+'")':c.background;
-  p.querySelectorAll('.ab-bubble')[0].style.cssText='background:'+c.bubble+';border-radius:'+c.radius+'px;font-family:'+fontStack(c.font);
-  p.querySelectorAll('.ab-bubble')[1].style.cssText='background:'+c.mine+';border-radius:'+c.radius+'px;font-family:'+fontStack(c.font);
+  bs[0].style.cssText='background:'+c.bubble+';border-radius:'+c.radius+'px;font-family:'+fontStack(c.font);
+  bs[1].style.cssText='background:'+c.mine+';border-radius:'+c.radius+'px;font-family:'+fontStack(c.font);
+  bs[0].style.display=bs[1].style.display=d?'none':'';
+  dk.style.display=d?'grid':'none';
+  if(d){dk.style.fontFamily=fontStack(c.font);dk.querySelectorAll('i').forEach(function(i){i.style.borderRadius=c.radius+'px'});dk.querySelectorAll('span').forEach(function(x){x.style.color=c.accent})}
   $('abRadiusValue').textContent=c.radius;
  }
  function fontStack(v){return v==='rounded'?'"Arial Rounded MT Bold",-apple-system,"PingFang SC",sans-serif':v==='serif'?'Georgia,"Songti SC",serif':'-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif'}
@@ -6620,17 +6684,27 @@ body.aure-offline-beautified .app .sbar button.cr2{
   +'.sbar button{border:1px solid '+a+';border-radius:'+r+';color:'+a+';background:'+c.bubble+'}'
   +'.sbar button.cr2{color:#fff;background:'+a+'}';
  }
- function skinOf(m){var v=saved[m];if(!v)return '';var c=Object.assign({},defaults[m],v);return (m==='online'?chatSkin(c):storySkin(c))+'\n'+cleanCss(c.css||'')}
+ function deskSkin(c){var r=c.radius+'px',f=fontStack(c.font);
+  return 'html body #bg{background:'+bgCss(c)+'!important}'
+  +'body{font-family:'+f+'}'
+  +'html body #pages .app .ic.ic,html body #dock .app .ic.ic{border-radius:'+r+'!important}'
+  +'html body #pages .app span,html body #dock .app span{color:'+c.accent+'!important;font-family:'+f+'}'
+  +'html body #dock.glass{background:color-mix(in srgb,'+c.bubble+' 62%,transparent)!important}'
+  +'html body #pages .wg.wg{border-radius:calc('+r+' * 1.8)!important}';
+ }
+ function skinOf(m){var v=saved[m];if(!v)return '';var c=Object.assign({},defaults[m],v);return (m==='online'?chatSkin(c):m==='offline'?storySkin(c):deskSkin(c))+'\n'+cleanCss(c.css||'')}
  function pushSkin(pv){
   if(!window.aureSetShadowSkin)return;
   var chat=skinOf('online'),story=skinOf('offline');
-  if(pv){var c=Object.assign({},defaults[pv.mode],pv.cfg),t=(pv.mode==='online'?chatSkin(c):storySkin(c))+'\n'+pv.css;if(pv.mode==='online')chat=t;else story=t}
+  if(pv&&pv.mode!=='desktop'){var c=Object.assign({},defaults[pv.mode],pv.cfg),t=(pv.mode==='online'?chatSkin(c):storySkin(c))+'\n'+pv.css;if(pv.mode==='online')chat=t;else story=t}
   window.aureSetShadowSkin(chat,story);
  }
  function apply(){
   var online=Object.assign({},defaults.online,saved.online||{}),offline=Object.assign({},defaults.offline,saved.offline||{});
   var body=document.body,html=document.documentElement;
-  customStyle('online');customStyle('offline');
+  var dsk=document.getElementById('aure-desktop-skin');if(!dsk){dsk=document.createElement('style');dsk.id='aure-desktop-skin';document.head.appendChild(dsk)}
+  dsk.textContent=saved.desktop?deskSkin(Object.assign({},defaults.desktop,saved.desktop)):'';
+  customStyle('online');customStyle('offline');customStyle('desktop');
   body.classList.toggle('aure-online-beautified',!!saved.online);
   html.style.setProperty('--aure-online-accent',online.accent);
   html.style.setProperty('--aure-online-bg',online.background);
@@ -6647,17 +6721,15 @@ body.aure-offline-beautified .app .sbar button.cr2{
    html.style.setProperty('--aure-offline-radius',offline.radius+'px');
    html.style.setProperty('--aure-offline-font',fontStack(offline.font));
    html.style.setProperty('--aure-offline-text',offline.background.toLowerCase()==='#28282f'?'#f5f5f7':'#292930');
-   var bg=document.getElementById('bg');
-   if(bg){bg.style.background=offline.image?'center/cover no-repeat url("'+offline.image+'")':offline.background;}
   } else {
    ['--aure-offline-bg','--aure-offline-accent','--aure-offline-bubble','--aure-offline-mine','--aure-offline-radius','--aure-offline-font','--aure-offline-text'].forEach(function(k){html.style.removeProperty(k)});
   }
   pushSkin();
  }
  function render(){
-  var c=cfg();$('abModeDesc').textContent=mode==='online'?'线上美化：只作用于 Chat 聊天页（气泡、字体、聊天背景），这里导入的 CSS 也只在聊天里生效，不会影响线下剧情。':'线下美化：只作用于线下剧情页（剧情气泡、输入栏、背景）和桌面，这里导入的 CSS 也只在线下剧情里生效，不会影响聊天。仅保存在当前设备。';
+  var c=cfg();$('abModeDesc').textContent=modeDesc();labels();
   root.querySelectorAll('[data-abmode]').forEach(b=>b.classList.toggle('active',b.dataset.abmode===mode));
-  writeControls(c);$('abCssText').value=c.css||'';updateCssStatus(c.css?'此模式已保存导入 CSS。':'当前模式尚未导入 CSS。');status((saved[mode]?'已保存此模式的美化设置':'当前使用默认样式')+' · '+(mode==='online'?'线上':'线下'));
+  writeControls(c);$('abCssText').value=c.css||'';updateCssStatus(c.css?'此模式已保存导入 CSS。':'当前模式尚未导入 CSS。');status((saved[mode]?'已保存此模式的美化设置':'当前使用默认样式')+' · '+mname());
  }
  function open(){root.classList.add('open');root.setAttribute('aria-hidden','false');mode='online';render();try{history.pushState({aureBeautify:1},'')}catch(e){}}
  function close(){root.classList.remove('open');root.setAttribute('aria-hidden','true')}
@@ -6665,7 +6737,7 @@ body.aure-offline-beautified .app .sbar button.cr2{
  root.querySelectorAll('[data-abmode]').forEach(b=>b.addEventListener('click',function(){mode=this.dataset.abmode;render()}));
  root.querySelectorAll('[data-abpreset]').forEach(b=>b.addEventListener('click',function(){
   var presets={snow:{accent:'#7777a8',background:'#f4f4f6',bubble:'#ffffff',mine:'#e5e5f2'},sage:{accent:'#71866f',background:'#f1f4ee',bubble:'#ffffff',mine:'#dce8d8'},blush:{accent:'#ba8793',background:'#fbf2f3',bubble:'#ffffff',mine:'#f3dce2'},night:{accent:'#aaa0d0',background:'#28282f',bubble:'#414149',mine:'#55516a'}};
-  var c=Object.assign({},cfg(),presets[this.dataset.abpreset]);writeControls(c);status('已载入风格预览，点击“保存并应用”生效。');
+  var c=Object.assign({},cfg(),presets[this.dataset.abpreset]);if(mode==='desktop')c.accent=ink(c.background)==='#f5f5f7'?'#f5f5f7':'#1c1c1e';writeControls(c);status('已载入风格预览，点击“保存并应用”生效。');
  }));
  ['abAccent','abBackground','abBubble','abMine','abRadius','abFont'].forEach(id=>$(id).addEventListener('input',preview));
  $('abImage').addEventListener('change',function(){
@@ -6674,7 +6746,7 @@ body.aure-offline-beautified .app .sbar button.cr2{
   var reader=new FileReader();reader.onload=function(){imageData=reader.result;preview();$('abImageNote').textContent='已选择：'+f.name;status('背景图片已载入预览，保存后生效。')};reader.readAsDataURL(f);
  });
  $('abSave').addEventListener('click',function(){
-  saved[mode]=readControls();saved[mode].css=cleanCss($('abCssText').value);persist();apply();updateCssStatus(saved[mode].css?'CSS 已保存并应用。':'当前模式没有导入 CSS。');status((mode==='online'?'线上':'线下')+'美化已保存并应用 ✓');
+  saved[mode]=readControls();saved[mode].css=cleanCss($('abCssText').value);persist();apply();updateCssStatus(saved[mode].css?'CSS 已保存并应用。':'当前模式没有导入 CSS。');status(mname()+'美化已保存并应用 ✓');
  });
  $('abReset').addEventListener('click',function(){delete saved[mode];persist();writeControls(defaults[mode]);apply();status('已恢复此模式默认样式。')});
  $('abCssFile').addEventListener('change',async function(){
@@ -6682,8 +6754,9 @@ body.aure-offline-beautified .app .sbar button.cr2{
   try{
    var ext=(f.name.split('.').pop()||'').toLowerCase(),content='';
    if(ext==='docx')content=await unzipDocxText(f);
-   else if(ext==='css'||ext==='txt')content=await f.text();
+   else if(ext==='css'||ext==='txt'||ext==='json')content=await f.text();
    else throw new Error('文件格式不支持，请选择 CSS、DOCX 或 TXT。');
+   if(looksPkg(content)){importPkg(content,f.name);this.value='';return}
    $('abCssText').value=cleanCss(content);updateCssStatus('已读取 '+f.name+'，请预览并保存应用。');status('文件读取成功，请检查 CSS 内容。');
   }catch(err){updateCssStatus(err.message||'文件读取失败。')}
   this.value='';
@@ -6693,12 +6766,97 @@ body.aure-offline-beautified .app .sbar button.cr2{
   if(!css.trim()){updateCssStatus('没有可预览的 CSS 内容。');return}
   var id='aure-import-preview',el=document.getElementById(id);
   if(!el){el=document.createElement('style');el.id=id;document.head.appendChild(el)}
-  el.textContent=css;pushSkin({mode:mode,cfg:readControls(),css:css});updateCssStatus('CSS 预览已临时启用（'+(mode==='online'?'聊天':'线下剧情')+'）；点击“保存并应用”以保存到当前模式。');
+  el.textContent=css;pushSkin({mode:mode,cfg:readControls(),css:css});updateCssStatus('CSS 预览已临时启用（'+(mode==='online'?'聊天':mode==='offline'?'线下剧情':'桌面')+'）；点击“保存并应用”以保存到当前模式。');
  });
  $('abCssClear').addEventListener('click',function(){
   $('abCssText').value='';var preview=document.getElementById('aure-import-preview');if(preview)preview.remove();
   pushSkin();updateCssStatus('已清空编辑框；保存并应用后将移除当前模式 CSS。');
  });
+
+ /* ===== 提取美化源码 / 整套导入导出 ===== */
+ function cfgOf(m){return Object.assign({},defaults[m],saved[m]||{})}
+ function pretty(css){
+  var u=[];css=String(css).replace(/url\("data:[^"]*"\)/g,function(x){u.push(x);return '@@U'+(u.length-1)+'@@'});
+  css=css.replace(/\s*\{\s*/g,' {\n  ').replace(/;\s*(?=[^}\s])/g,';\n  ').replace(/\s*\}\s*/g,'\n}\n\n');
+  return css.replace(/@@U(\d+)@@/g,function(_,i){return u[+i]}).trim();
+ }
+ function srcCss(m,full){
+  var c=cfgOf(m),base=m==='online'?chatSkin(c):m==='offline'?storySkin(c):deskSkin(c);
+  var out='/* AURE 美化源码 · '+MNAME[m]+'美化 · '+new Date().toLocaleString()+' */\n'
+   +'/* 作用范围：'+(m==='online'?'Chat 聊天页':m==='offline'?'线下剧情页':'桌面主屏')+' */\n\n'
+   +'/* —— 由控件生成的样式 —— */\n'+pretty(base)+'\n\n'
+   +'/* —— 导入的自定义 CSS —— */\n'+(cleanCss(c.css||'').trim()||'/* （无） */')+'\n';
+  if(!full)out=out.replace(/url\("data:[^"]*"\)/g,function(x){return 'url("【内嵌图片约 '+Math.round(x.length*0.75/1024)+'KB，复制/下载时包含完整数据】")'});
+  return out;
+ }
+ function pkgObj(){
+  var o={aureBeautify:1,version:1,exportedAt:new Date().toISOString()};
+  MODES.forEach(function(m){o[m]=cfgOf(m)});
+  return o;
+ }
+ var lastSrc={text:'',name:'aure-beautify.css',type:'text/css'};
+ function srcStatus(t){$('abSrcStatus').textContent=t}
+ function showSrc(full,text,name,type,viewText){
+  lastSrc={text:text,name:name,type:type};
+  $('abSrcText').value=viewText!=null?viewText:text;
+  srcStatus('已提取 '+name+'（'+Math.max(1,Math.round(text.length/1024))+' KB）。可复制、下载，或放入上方编辑框继续修改。');
+ }
+ function stamp(){var d=new Date();return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+ $('abSrcShow').addEventListener('click',function(){
+  showSrc(true,srcCss(mode,true),'aure-'+mode+'-beautify-'+stamp()+'.css','text/css',srcCss(mode,false));
+ });
+ $('abSrcAll').addEventListener('click',function(){
+  var full=JSON.stringify(pkgObj(),null,2);
+  showSrc(true,full,'aure-beautify-all-'+stamp()+'.json','application/json',full.replace(/"data:[^"]*"/g,function(x){return '"【内嵌图片约 '+Math.round(x.length*0.75/1024)+'KB，复制/下载时包含完整数据】"'}));
+ });
+ $('abSrcCopy').addEventListener('click',function(){
+  if(!lastSrc.text){srcStatus('请先点击“提取”。');return}
+  function fb(){var t=$('abSrcText'),old=t.value;t.value=lastSrc.text;t.removeAttribute('readonly');t.select();t.setSelectionRange(0,t.value.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.setAttribute('readonly','');t.value=old;srcStatus(ok?'已复制到剪贴板 ✓':'复制失败，请长按文本框手动全选复制。')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lastSrc.text).then(function(){srcStatus('已复制到剪贴板 ✓')},fb);else fb();
+ });
+ $('abSrcDl').addEventListener('click',function(){
+  if(!lastSrc.text){srcStatus('请先点击“提取”。');return}
+  try{
+   var blob=new Blob([lastSrc.text],{type:lastSrc.type+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=lastSrc.name;document.body.appendChild(a);a.click();
+   setTimeout(function(){a.remove();URL.revokeObjectURL(url)},1500);srcStatus('已生成下载：'+lastSrc.name+'（若无反应，请改用“复制”）');
+  }catch(e){srcStatus('当前环境不支持直接下载，请改用“复制”。')}
+ });
+ $('abSrcToEdit').addEventListener('click',function(){
+  if(!lastSrc.text||lastSrc.type!=='text/css'){srcStatus('请先提取“当前标签源码”（CSS）。');return}
+  $('abCssText').value=cleanCss(lastSrc.text);updateCssStatus('已放入编辑框，可修改后预览并保存。');srcStatus('已放入上方 CSS 编辑框。');
+  $('abCssText').scrollIntoView({block:'center',behavior:'smooth'});
+ });
+ var HEX=/^#[0-9a-f]{3,8}$/i;
+ function cleanCfg(o,m){
+  var d=defaults[m],r={};
+  ['accent','background','bubble','mine'].forEach(function(k){r[k]=(typeof o[k]==='string'&&HEX.test(o[k]))?o[k]:d[k]});
+  var rad=parseInt(o.radius,10);r.radius=isNaN(rad)?d.radius:Math.max(8,Math.min(30,rad));
+  r.font=['system','rounded','serif'].indexOf(o.font)>=0?o.font:'system';
+  r.image=(typeof o.image==='string'&&/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(o.image))?o.image:'';
+  r.css=cleanCss(o.css||'');
+  return r;
+ }
+ function parsePkg(text){var j;try{j=JSON.parse(String(text).replace(/^\uFEFF/,''))}catch(e){return null}return j&&typeof j==='object'?j:null}
+ function looksPkg(text){var t=String(text).trim();if(t.charAt(0)!=='{')return false;var j=parsePkg(t);return !!(j&&(j.aureBeautify||j.online||j.offline||j.desktop||j.mode))}
+ function importPkg(text,name){
+  var j=parsePkg(text);if(!j){srcStatus('JSON 解析失败，请检查文件内容。');updateCssStatus('JSON 解析失败。');return}
+  var hit=[];
+  if(j.mode&&MODES.indexOf(j.mode)>=0&&!j[j.mode]){var one={};one[j.mode]=j;j=one}
+  MODES.forEach(function(m){if(j[m]&&typeof j[m]==='object'){saved[m]=cleanCfg(j[m],m);hit.push(MNAME[m])}});
+  if(!hit.length){srcStatus('没有在文件里找到线上 / 线下 / 桌面美化数据。');updateCssStatus('没有可导入的美化数据。');return}
+  persist();apply();render();
+  var msg='已导入并应用：'+hit.join('、')+'美化（'+(name||'美化包')+'）';
+  srcStatus(msg);updateCssStatus(msg);status(msg+' ✓');
+ }
+ $('abPkgFile').addEventListener('change',async function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  try{var t=await f.text();if(!looksPkg(t))throw new Error('这不是 AURE 美化包（JSON）。单独的 CSS 请用上方“导入美化文件”。');importPkg(t,f.name)}
+  catch(err){srcStatus(err.message||'读取失败')}
+  this.value='';
+ });
+ window.aureBeautifyExport=function(){return pkgObj()};
+ window.aureBeautifyImport=function(t){importPkg(typeof t==='string'?t:JSON.stringify(t),'API')};
  apply();
  document.addEventListener('click',function(e){
   var tile=e.target.closest&&e.target.closest('[data-beautify]');
